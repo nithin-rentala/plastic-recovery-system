@@ -1,39 +1,20 @@
 @echo off
 echo ====================================================
-echo   EcoTrade GitHub Push Automation Script
+echo   Pushing EcoTrade Project to GitHub
 echo ====================================================
 echo.
-echo This script will help you push the entire project to your GitHub account (nithin-rentala).
-echo Make sure you have created an empty repository on GitHub first!
+echo URL: https://github.com/nithin-rentala/ecotrade
 echo.
 
-set /p REPO_URL="Enter your new GitHub Repository URL (e.g., https://github.com/nithin-rentala/ecotrade): "
-
-if "%REPO_URL%"=="" (
-    echo ❌ Error: Repository URL cannot be empty.
-    pause
-    exit /b
-)
-
-echo.
-echo ➔ Initializing Git repository...
 git init
-
-echo ➔ Adding all project files...
 git add .
-
-echo ➔ Committing files...
-git commit -m "Initial commit: full-stack EcoTrade platform"
-
-echo ➔ Setting main branch...
+git commit -m "Initial commit: EcoTrade - Full Stack MERN Plastic Recovery Platform"
 git branch -M main
-
-echo ➔ Adding remote origin...
 git remote remove origin 2>nul
-git remote add origin "%REPO_URL%"
+git remote add origin https://github.com/nithin-rentala/ecotrade.git
 
 echo.
-echo ➔ Pushing to GitHub...
+echo Pushing to GitHub...
 git push -u origin main
 
 echo.
